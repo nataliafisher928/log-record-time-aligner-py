@@ -55,3 +55,10 @@ the result of `aligned_records()` yourself.
   - `aligned_records()` -- a copy of the aligned records in ingestion order.
   - `sources()` -- source names in first-seen order.
   - `record_count(source=None)` -- total or per-source record count.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
